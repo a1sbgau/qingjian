@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>婚礼请柬H5 - 演示页面</title>
+    <style>
+        body {
+            font-family: 'Microsoft YaHei', sans-serif;
+            background: linear-gradient(135deg, #f5f1eb 0%, #faf7f2 100%);
+            margin: 0;
+            padding: 20px;
+            min-height: 100vh;
+        }
+        .demo-container {
+            max-width: 600px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 15px;
+            padding: 30px;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
+        }
+        .demo-header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+        .demo-title {
+            color: #d4af37;
+            font-size: 2rem;
+            margin-bottom: 10px;
+        }
+        .demo-subtitle {
+            color: #8b7355;
+            font-size: 1.1rem;
+        }
+        .feature-list {
+            margin-bottom: 30px;
+        }
+        .feature-item {
+            display: flex;
+            align-items: center;
+            margin-bottom: 15px;
+            padding: 15px;
+            background: #f9f9f9;
+            border-radius: 10px;
+            border-left: 4px solid #d4af37;
+        }
+        .feature-icon {
+            font-size: 1.5rem;
+            margin-right: 15px;
+        }
+        .feature-text {
+            color: #8b7355;
+        }
+        .demo-buttons {
+            display: flex;
+            gap: 15px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+        .demo-btn {
+            background: linear-gradient(135deg, #d4af37 0%, #f4d03f 100%);
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            border-radius: 25px;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            display: inline-block;
+        }
+        .demo-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 15px rgba(212, 175, 55, 0.3);
+        }
+        .tech-info {
+            margin-top: 30px;
+            padding: 20px;
+            background: #f0f8ff;
+            border-radius: 10px;
+            border-left: 4px solid #2196f3;
+        }
+        .tech-title {
+            color: #1565c0;
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+        .tech-list {
+            color: #666;
+            line-height: 1.6;
+        }
+        .mobile-tip {
+            background: #fff3cd;
+            border: 1px solid #ffeaa7;
+            border-radius: 10px;
+            padding: 15px;
+            margin-top: 20px;
+            color: #856404;
+        }
+        @media (max-width: 768px) {
+            .demo-container {
+                margin: 10px;
+                padding: 20px;
+            }
+            .demo-title {
+                font-size: 1.5rem;
+            }
+            .demo-buttons {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="demo-container">
+        <div class="demo-header">
+            <h1 class="demo-title">婚礼请柬H5应用</h1>
+            <p class="demo-subtitle">完整功能演示 - 移动端优化版本</p>
+        </div>
+
+        <div class="feature-list">
+            <div class="feature-item">
+                <span class="feature-icon">🎵</span>
+                <div class="feature-text">
+                    <strong>背景音乐控制</strong><br>
+                    自动播放温馨背景音乐，支持静音/音量控制
+                </div>
+            </div>
+            
+            <div class="feature-item">
+                <span class="feature-icon">📸</span>
+                <div class="feature-text">
+                    <strong>照片上传与轮播</strong><br>
+                    支持上传1-50张婚纱照，自动轮播展示
+                </div>
+            </div>
+            
+            <div class="feature-item">
+                <span class="feature-icon">👥</span>
+                <div class="feature-text">
+                    <strong>宾客人数选择</strong><br>
+                    滚动选择器，1-10人可选，可填写联系信息
+                </div>
+            </div>
+            
+            <div class="feature-item">
+                <span class="feature-icon">🗺️</span>
+                <div class="feature-text">
+                    <strong>多地图应用支持</strong><br>
+                    百度、高德、腾讯、苹果、Google地图一键导航
+                </div>
+            </div>
+            
+            <div class="feature-item">
+                <span class="feature-icon">⏰</span>
+                <div class="feature-text">
+                    <strong>婚礼倒计时</strong><br>
+                    实时显示距离婚礼的剩余时间
+                </div>
+            </div>
+            
+            <div class="feature-item">
+                <span class="feature-icon">�</span>
+                <div class="feature-text">
+                    <strong>祖福留言墙</strong><br>
+                    宾客可留下祖福消息，实时展示
+                </div>
+            </div>
+            
+            <div class="feature-item">
+                <span class="feature-icon">🔧</span>
+                <div class="feature-text">
+                    <strong>后台管理系统</strong><br>
+                    完整的内容管理、照片上传、宾客数据管理
+                </div>
+            </div>
+            
+            <div class="feature-item">
+                <span class="feature-icon">🎵</span>
+                <div class="feature-text">
+                    <strong>音频文件生成</strong><br>
+                    内置音频生成器，解决背景音乐问题
+                </div>
+            </div>
+        </div>
+
+        <div class="demo-buttons">
+            <a href="index.html" class="demo-btn">🎉 打开婚礼请柬</a>
+            <a href="admin.html" class="demo-btn">🔧 后台管理系统</a>
+            <a href="create-audio.html" class="demo-btn">🎵 音频文件生成器</a>
+            <button class="demo-btn" onclick="showMobileQR()">📱 手机扫码体验</button>
+            <button class="demo-btn" onclick="viewSource()">💻 查看源代码</button>
+        </div>
+
+        <div class="tech-info">
+            <div class="tech-title">🛠️ 技术实现</div>
+            <div class="tech-list">
+                • <strong>前端技术：</strong>HTML5 + CSS3 + 原生JavaScript<br>
+                • <strong>音频控制：</strong>HTML5 Audio API<br>
+                • <strong>地图集成：</strong>多平台地图API支持<br>
+                • <strong>数据存储：</strong>LocalStorage + 后端API模拟<br>
+                • <strong>移动优化：</strong>响应式设计 + 触摸手势支持<br>
+                • <strong>视觉效果：</strong>CSS3动画 + 花瓣飘落效果
+            </div>
+        </div>
+
+        <div class="mobile-tip">
+            <strong>📱 移动端体验提示：</strong><br>
+            • 支持左右滑动切换页面<br>
+            • 支持触摸手势和震动反馈<br>
+            • 自动适配不同屏幕尺寸<br>
+            • 优化了触摸按钮大小和间距
+        </div>
+        
+        <div class="mobile-tip" style="background: #e8f5e8; border-color: #4caf50; color: #2e7d32;">
+            <strong>🎆 新增功能：</strong><br>
+            • <strong>后台管理系统</strong>：完整的内容管理界面<br>
+            • <strong>音频生成器</strong>：自动生成背景音乐文件<br>
+            • <strong>实时数据</strong>：宾客登记数据实时同步<br>
+            • <strong>多媒体管理</strong>：照片和音乐一站式管理
+        </div>
+    </div>
+
+    <script>
+        function showMobileQR() {
+            alert('请在手机浏览器中直接访问此页面，或将项目部署到服务器后生成二维码');
+        }
+
+        function viewSource() {
+            const files = [
+                'index.html - 主页面结构',
+                'styles.css - 样式文件',
+                'script.js - JavaScript功能',
+                'README.md - 项目文档'
+            ];
+            alert('项目文件包含：\n\n' + files.join('\n'));
+        }
+
+        // 检测移动设备
+        function isMobile() {
+            return /Android|webOS|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini/i.test(navigator.userAgent);
+        }
+
+        // 页面加载完成后的提示
+        window.addEventListener('load', function() {
+            if (isMobile()) {
+                setTimeout(() => {
+                    const tip = document.createElement('div');
+                    tip.style.cssText = `
+                        position: fixed;
+                        top: 20px;
+                        left: 50%;
+                        transform: translateX(-50%);
+                        background: #4caf50;
+                        color: white;
+                        padding: 10px 20px;
+                        border-radius: 20px;
+                        font-size: 0.9rem;
+                        z-index: 1000;
+                        opacity: 0;
+                        transition: opacity 0.3s ease;
+                    `;
+                    tip.textContent = '✅ 已检测到移动设备，体验已优化';
+                    document.body.appendChild(tip);
+                    
+                    setTimeout(() => tip.style.opacity = '1', 100);
+                    setTimeout(() => {
+                        tip.style.opacity = '0';
+                        setTimeout(() => tip.remove(), 300);
+                    }, 3000);
+                }, 1000);
+            }
+        });
+    </script>
+</body>
+</html>

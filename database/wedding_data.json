@@ -1,0 +1,22 @@
+{
+  "config": {
+    "groomName": "张三",
+    "brideName": "李四",
+    "weddingDate": "2026-12-25T14:00",
+    "weddingVenue": "北京·香格里拉大酒店",
+    "venueAddress": "北京市朝阳区紫竹院路29号",
+    "latitude": 39.904200,
+    "longitude": 116.407400,
+    "invitationText": "诚挚邀请您见证我们的幸福时刻",
+    "loveStory": "我们的爱情故事从这里开始...",
+    "lastUpdated": ""
+  },
+  "media": [],
+  "guests": [],
+  "statistics": {
+    "totalViews": 0,
+    "totalGuests": 0,
+    "totalMessages": 0,
+    "lastUpdated": ""
+  }
+}

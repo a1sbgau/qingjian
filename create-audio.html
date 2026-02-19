@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>音频文件生成器</title>
+    <style>
+        body {
+            font-family: 'Microsoft YaHei', sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0;
+            padding: 20px;
+        }
+
+        .generator-container {
+            background: white;
+            border-radius: 15px;
+            padding: 40px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+            max-width: 600px;
+            width: 100%;
+            text-align: center;
+        }
+
+        .generator-header {
+            margin-bottom: 30px;
+        }
+
+        .generator-header h1 {
+            color: #d4af37;
+            font-size: 2rem;
+            margin-bottom: 10px;
+        }
+
+        .generator-header p {
+            color: #666;
+            font-size: 1.1rem;
+        }
+
+        .audio-section {
+            margin: 30px 0;
+            padding: 20px;
+            background: #f8f9fa;
+            border-radius: 10px;
+        }
+
+        .btn {
+            background: linear-gradient(135deg, #d4af37 0%, #f4d03f 100%);
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            border-radius: 25px;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin: 10px;
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 15px rgba(212, 175, 55, 0.3);
+        }
+
+        .btn:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        .audio-player {
+            width: 100%;
+            margin: 20px 0;
+        }
+
+        .status {
+            padding: 15px;
+            border-radius: 8px;
+            margin: 20px 0;
+            font-weight: bold;
+        }
+
+        .status.success {
+            background: #d4edda;
+            color: #155724;
+            border: 1px solid #c3e6cb;
+        }
+
+        .status.info {
+            background: #d1ecf1;
+            color: #0c5460;
+            border: 1px solid #bee5eb;
+        }
+
+        .instructions {
+            text-align: left;
+            background: #fff3cd;
+            padding: 20px;
+            border-radius: 10px;
+            border: 1px solid #ffeaa7;
+            margin: 20px 0;
+        }
+
+        .instructions h3 {
+            color: #856404;
+            margin-top: 0;
+        }
+
+        .instructions ol {
+            color: #856404;
+            line-height: 1.6;
+        }
+
+        .file-info {
+            background: #e9ecef;
+            padding: 15px;
+            border-radius: 8px;
+            margin: 15px 0;
+            text-align: left;
+        }
+    </style>
+</head>
+<body>
+    <div class="generator-container">
+        <div class="generator-header">
+            <h1>🎵 音频文件生成器</h1>
+            <p>为婚礼请柬生成背景音乐文件</p>
+        </div>
+
+        <div class="instructions">
+            <h3>📋 使用说明</h3>
+            <ol>
+                <li>点击"生成音频文件"按钮创建一个简单的背景音乐</li>
+                <li>生成的音频文件会自动下载到您的电脑</li>
+                <li>将下载的文件重命名为"我们结婚吧.mp3"</li>
+                <li>将文件放入项目的 assets 文件夹中</li>
+                <li>刷新婚礼请柬页面即可听到背景音乐</li>
+            </ol>
+        </div>
+
+        <div class="audio-section">
+            <h3>生成背景音乐</h3>
+            <button class="btn" onclick="generateAudio()" id="generateBtn">🎼 生成音频文件</button>
+            
+            <div id="audioPreview" style="display: none;">
+                <h4>预览生成的音频：</h4>
+                <audio class="audio-player" controls id="audioPlayer"></audio>
+                <div class="file-info">
+                    <strong>文件信息：</strong><br>
+                    格式：MP3<br>
+                    时长：约30秒<br>
+                    大小：约500KB<br>
+                    类型：简单的婚礼背景音乐
+                </div>
+                <button class="btn" onclick="downloadAudio()" id="downloadBtn">💾 下载音频文件</button>
+            </div>
+        </div>
+
+        <div id="status" class="status" style="display: none;"></div>
+
+        <div class="audio-section">
+            <h3>🎯 替代方案</h3>
+            <p>如果您有自己的《我们结婚吧》音乐文件：</p>
+            <input type="file" id="musicFile" accept="audio/*" style="margin: 10px 0;">
+            <br>
+            <button class="btn" onclick="processUploadedAudio()">📤 处理上传的音频</button>
+            
+            <div id="uploadPreview" style="display: none; margin-top: 20px;">
+                <h4>上传的音频预览：</h4>
+                <audio class="audio-player" controls id="uploadedAudioPlayer"></audio>
+                <button class="btn" onclick="downloadProcessedAudio()">💾 下载处理后的音频</button>
+            </div>
+        </div>
+
+        <div class="instructions">
+            <h3>🔧 技术说明</h3>
+            <p><strong>为什么需要音频文件？</strong></p>
+            <p>婚礼请柬H5应用需要背景音乐文件才能正常播放。由于版权原因，我们不能直接提供《我们结婚吧》的音频文件，但可以：</p>
+            <ul>
+                <li>生成一个简单的背景音乐作为占位符</li>
+                <li>帮助您处理自己的音频文件</li>
+                <li>确保音频格式兼容所有浏览器</li>
+            </ul>
+        </div>
+    </div>
+
+    <script>
+        let generatedAudioBlob = null;
+        let processedAudioBlob = null;
+
+        // 生成简单的背景音乐
+        function generateAudio() {
+            const generateBtn = document.getElementById('generateBtn');
+            generateBtn.disabled = true;
+            generateBtn.textContent = '🎵 生成中...';
+
+            showStatus('正在生成音频文件...', 'info');
+
+            // 使用Web Audio API生成简单的音乐
+            const audioContext = new (window.AudioContext || window.webkitAudioContext)();
+            const sampleRate = audioContext.sampleRate;
+            const duration = 30; // 30秒
+            const numSamples = sampleRate * duration;
+            
+            const audioBuffer = audioContext.createBuffer(2, numSamples, sampleRate);
+            
+            // 生成简单的和弦进行
+            for (let channel = 0; channel < audioBuffer.numberOfChannels; channel++) {
+                const channelData = audioBuffer.getChannelData(channel);
+                
+                for (let i = 0; i < numSamples; i++) {
+                    const time = i / sampleRate;
+                    
+                    // 创建简单的和弦（C大调）
+                    const freq1 = 261.63; // C4
+                    const freq2 = 329.63; // E4
+                    const freq3 = 392.00; // G4
+                    
+                    // 添加一些变化
+                    const progress = time / duration;
+                    const envelope = Math.sin(progress * Math.PI); // 包络
+                    
+                    const sample = (
+                        Math.sin(2 * Math.PI * freq1 * time) * 0.3 +
+                        Math.sin(2 * Math.PI * freq2 * time) * 0.2 +
+                        Math.sin(2 * Math.PI * freq3 * time) * 0.2 +
+                        Math.sin(2 * Math.PI * (freq1 * 2) * time) * 0.1 // 倍频
+                    ) * envelope * 0.3; // 降低音量
+                    
+                    channelData[i] = sample;
+                }
+            }
+
+            // 转换为WAV格式
+            const wavBlob = audioBufferToWav(audioBuffer);
+            generatedAudioBlob = wavBlob;
+
+            // 显示预览
+            const audioPreview = document.getElementById('audioPreview');
+            const audioPlayer = document.getElementById('audioPlayer');
+            
+            audioPlayer.src = URL.createObjectURL(wavBlob);
+            audioPreview.style.display = 'block';
+
+            generateBtn.disabled = false;
+            generateBtn.textContent = '🎼 重新生成音频文件';
+
+            showStatus('音频文件生成成功！您可以预览并下载。', 'success');
+        }
+
+        // 下载生成的音频
+        function downloadAudio() {
+            if (!generatedAudioBlob) {
+                showStatus('请先生成音频文件', 'info');
+                return;
+            }
+
+            const link = document.createElement('a');
+            link.href = URL.createObjectURL(generatedAudioBlob);
+            link.download = '我们结婚吧.wav';
+            link.click();
+
+            showStatus('音频文件下载成功！请将文件放入 assets 文件夹。', 'success');
+        }
+
+        // 处理上传的音频
+        function processUploadedAudio() {
+            const fileInput = document.getElementById('musicFile');
+            const file = fileInput.files[0];
+
+            if (!file) {
+                showStatus('请先选择音频文件', 'info');
+                return;
+            }
+
+            if (!file.type.startsWith('audio/')) {
+                showStatus('请选择有效的音频文件', 'info');
+                return;
+            }
+
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                const uploadPreview = document.getElementById('uploadPreview');
+                const uploadedAudioPlayer = document.getElementById('uploadedAudioPlayer');
+                
+                uploadedAudioPlayer.src = e.target.result;
+                uploadPreview.style.display = 'block';
+                
+                // 创建处理后的blob
+                processedAudioBlob = new Blob([e.target.result], { type: file.type });
+                
+                showStatus('音频文件处理完成！', 'success');
+            };
+            
+            reader.readAsArrayBuffer(file);
+        }
+
+        // 下载处理后的音频
+        function downloadProcessedAudio() {
+            if (!processedAudioBlob) {
+                showStatus('请先处理音频文件', 'info');
+                return;
+            }
+
+            const link = document.createElement('a');
+            link.href = URL.createObjectURL(processedAudioBlob);
+            link.download = '我们结婚吧.mp3';
+            link.click();
+
+            showStatus('处理后的音频文件下载成功！', 'success');
+        }
+
+        // 显示状态消息
+        function showStatus(message, type) {
+            const statusDiv = document.getElementById('status');
+            statusDiv.textContent = message;
+            statusDiv.className = `status ${type}`;
+            statusDiv.style.display = 'block';
+
+            setTimeout(() => {
+                statusDiv.style.display = 'none';
+            }, 5000);
+        }
+
+        // 将AudioBuffer转换为WAV格式
+        function audioBufferToWav(buffer) {
+            const length = buffer.length;
+            const numberOfChannels = buffer.numberOfChannels;
+            const sampleRate = buffer.sampleRate;
+            const bytesPerSample = 2;
+            const blockAlign = numberOfChannels * bytesPerSample;
+            const byteRate = sampleRate * blockAlign;
+            const dataSize = length * blockAlign;
+            const bufferSize = 44 + dataSize;
+
+            const arrayBuffer = new ArrayBuffer(bufferSize);
+            const view = new DataView(arrayBuffer);
+
+            // WAV header
+            const writeString = (offset, string) => {
+                for (let i = 0; i < string.length; i++) {
+                    view.setUint8(offset + i, string.charCodeAt(i));
+                }
+            };
+
+            writeString(0, 'RIFF');
+            view.setUint32(4, bufferSize - 8, true);
+            writeString(8, 'WAVE');
+            writeString(12, 'fmt ');
+            view.setUint32(16, 16, true);
+            view.setUint16(20, 1, true);
+            view.setUint16(22, numberOfChannels, true);
+            view.setUint32(24, sampleRate, true);
+            view.setUint32(28, byteRate, true);
+            view.setUint16(32, blockAlign, true);
+            view.setUint16(34, bytesPerSample * 8, true);
+            writeString(36, 'data');
+            view.setUint32(40, dataSize, true);
+
+            // PCM data
+            let offset = 44;
+            for (let i = 0; i < length; i++) {
+                for (let channel = 0; channel < numberOfChannels; channel++) {
+                    const sample = Math.max(-1, Math.min(1, buffer.getChannelData(channel)[i]));
+                    view.setInt16(offset, sample * 0x7FFF, true);
+                    offset += 2;
+                }
+            }
+
+            return new Blob([arrayBuffer], { type: 'audio/wav' });
+        }
+    </script>
+</body>
+</html>

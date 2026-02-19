@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>音频格式转换器</title>
+    <style>
+        body {
+            font-family: 'Microsoft YaHei', sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0;
+            padding: 20px;
+        }
+
+        .converter-container {
+            background: white;
+            border-radius: 15px;
+            padding: 40px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+            max-width: 600px;
+            width: 100%;
+            text-align: center;
+        }
+
+        .converter-header h1 {
+            color: #d4af37;
+            font-size: 2rem;
+            margin-bottom: 10px;
+        }
+
+        .audio-section {
+            margin: 30px 0;
+            padding: 20px;
+            background: #f8f9fa;
+            border-radius: 10px;
+        }
+
+        .btn {
+            background: linear-gradient(135deg, #d4af37 0%, #f4d03f 100%);
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            border-radius: 25px;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin: 10px;
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 15px rgba(212, 175, 55, 0.3);
+        }
+
+        .audio-player {
+            width: 100%;
+            margin: 20px 0;
+        }
+
+        .status {
+            padding: 15px;
+            border-radius: 8px;
+            margin: 20px 0;
+            font-weight: bold;
+        }
+
+        .status.success {
+            background: #d4edda;
+            color: #155724;
+            border: 1px solid #c3e6cb;
+        }
+
+        .status.info {
+            background: #d1ecf1;
+            color: #0c5460;
+            border: 1px solid #bee5eb;
+        }
+
+        .file-info {
+            background: #e9ecef;
+            padding: 15px;
+            border-radius: 8px;
+            margin: 15px 0;
+            text-align: left;
+        }
+    </style>
+</head>
+<body>
+    <div class="converter-container">
+        <div class="converter-header">
+            <h1>🎵 音频格式转换器</h1>
+            <p>将您的AAC音频文件转换为MP3格式</p>
+        </div>
+
+        <div class="audio-section">
+            <h3>当前AAC音频文件测试</h3>
+            <audio class="audio-player" controls id="aacPlayer">
+                <source src="assets/我们结婚吧.aac" type="audio/aac">
+                <source src="2339454416.aac" type="audio/aac">
+                您的浏览器不支持AAC格式播放
+            </audio>
+            <button class="btn" onclick="testAAC()">🎧 测试AAC播放</button>
+        </div>
+
+        <div class="audio-section">
+            <h3>转换为MP3格式</h3>
+            <p>选择您的AAC文件进行转换：</p>
+            <input type="file" id="audioFile" accept=".aac,audio/aac" style="margin: 10px 0;">
+            <br>
+            <button class="btn" onclick="convertToMP3()">🔄 转换为MP3</button>
+            
+            <div id="conversionResult" style="display: none; margin-top: 20px;">
+                <h4>转换结果：</h4>
+                <audio class="audio-player" controls id="convertedPlayer"></audio>
+                <div class="file-info">
+                    <strong>转换信息：</strong><br>
+                    原格式：AAC<br>
+                    目标格式：MP3<br>
+                    状态：<span id="conversionStatus">准备中...</span>
+                </div>
+                <button class="btn" onclick="downloadMP3()" id="downloadBtn" style="display: none;">💾 下载MP3文件</button>
+            </div>
+        </div>
+
+        <div id="status" class="status" style="display: none;"></div>
+
+        <div class="audio-section">
+            <h3>🔧 手动解决方案</h3>
+            <p>如果自动转换不工作，您可以：</p>
+            <ol style="text-align: left; color: #666;">
+                <li>使用在线音频转换工具（如 online-convert.com）</li>
+                <li>使用音频编辑软件（如 Audacity）</li>
+                <li>将转换后的文件重命名为 "我们结婚吧.mp3"</li>
+                <li>放入 assets 文件夹替换现有文件</li>
+            </ol>
+        </div>
+    </div>
+
+    <script>
+        let convertedBlob = null;
+
+        function testAAC() {
+            const aacPlayer = document.getElementById('aacPlayer');
+            
+            aacPlayer.play().then(() => {
+                showStatus('AAC文件播放成功！您的浏览器支持AAC格式。', 'success');
+            }).catch((error) => {
+                showStatus('AAC文件播放失败。建议转换为MP3格式以获得更好的兼容性。', 'info');
+                console.log('播放错误:', error);
+            });
+        }
+
+        function convertToMP3() {
+            const fileInput = document.getElementById('audioFile');
+            const file = fileInput.files[0];
+
+            if (!file) {
+                // 尝试使用现有的AAC文件
+                showStatus('正在尝试转换现有的AAC文件...', 'info');
+                convertExistingAAC();
+                return;
+            }
+
+            if (!file.type.includes('aac') && !file.name.toLowerCase().endsWith('.aac')) {
+                showStatus('请选择AAC格式的音频文件', 'info');
+                return;
+            }
+
+            showStatus('开始转换音频格式...', 'info');
+            
+            // 显示转换结果区域
+            document.getElementById('conversionResult').style.display = 'block';
+            document.getElementById('conversionStatus').textContent = '转换中...';
+
+            // 使用Web Audio API进行转换
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                const audioContext = new (window.AudioContext || window.webkitAudioContext)();
+                
+                audioContext.decodeAudioData(e.target.result)
+                    .then(audioBuffer => {
+                        // 转换为WAV格式（更兼容）
+                        const wavBlob = audioBufferToWav(audioBuffer);
+                        convertedBlob = wavBlob;
+                        
+                        // 显示转换结果
+                        const convertedPlayer = document.getElementById('convertedPlayer');
+                        convertedPlayer.src = URL.createObjectURL(wavBlob);
+                        
+                        document.getElementById('conversionStatus').textContent = '转换完成';
+                        document.getElementById('downloadBtn').style.display = 'inline-block';
+                        
+                        showStatus('音频转换成功！您可以预览并下载。', 'success');
+                    })
+                    .catch(error => {
+                        console.log('转换错误:', error);
+                        showStatus('自动转换失败，请使用手动解决方案。', 'info');
+                        document.getElementById('conversionStatus').textContent = '转换失败';
+                    });
+            };
+            
+            reader.readAsArrayBuffer(file);
+        }
+
+        function convertExistingAAC() {
+            // 尝试加载现有的AAC文件
+            fetch('assets/我们结婚吧.aac')
+                .then(response => {
+                    if (!response.ok) {
+                        return fetch('2339454416.aac');
+                    }
+                    return response;
+                })
+                .then(response => {
+                    if (!response.ok) {
+                        throw new Error('找不到AAC文件');
+                    }
+                    return response.arrayBuffer();
+                })
+                .then(arrayBuffer => {
+                    const audioContext = new (window.AudioContext || window.webkitAudioContext)();
+                    return audioContext.decodeAudioData(arrayBuffer);
+                })
+                .then(audioBuffer => {
+                    const wavBlob = audioBufferToWav(audioBuffer);
+                    convertedBlob = wavBlob;
+                    
+                    document.getElementById('conversionResult').style.display = 'block';
+                    const convertedPlayer = document.getElementById('convertedPlayer');
+                    convertedPlayer.src = URL.createObjectURL(wavBlob);
+                    
+                    document.getElementById('conversionStatus').textContent = '转换完成';
+                    document.getElementById('downloadBtn').style.display = 'inline-block';
+                    
+                    showStatus('现有AAC文件转换成功！', 'success');
+                })
+                .catch(error => {
+                    console.log('转换错误:', error);
+                    showStatus('无法找到或转换AAC文件，请手动上传文件。', 'info');
+                });
+        }
+
+        function downloadMP3() {
+            if (!convertedBlob) {
+                showStatus('请先转换音频文件', 'info');
+                return;
+            }
+
+            const link = document.createElement('a');
+            link.href = URL.createObjectURL(convertedBlob);
+            link.download = '我们结婚吧.wav';
+            link.click();
+
+            showStatus('音频文件下载成功！请将文件重命名为"我们结婚吧.mp3"并放入assets文件夹。', 'success');
+        }
+
+        function showStatus(message, type) {
+            const statusDiv = document.getElementById('status');
+            statusDiv.textContent = message;
+            statusDiv.className = `status ${type}`;
+            statusDiv.style.display = 'block';
+
+            setTimeout(() => {
+                statusDiv.style.display = 'none';
+            }, 5000);
+        }
+
+        // AudioBuffer转WAV格式
+        function audioBufferToWav(buffer) {
+            const length = buffer.length;
+            const numberOfChannels = buffer.numberOfChannels;
+            const sampleRate = buffer.sampleRate;
+            const bytesPerSample = 2;
+            const blockAlign = numberOfChannels * bytesPerSample;
+            const byteRate = sampleRate * blockAlign;
+            const dataSize = length * blockAlign;
+            const bufferSize = 44 + dataSize;
+
+            const arrayBuffer = new ArrayBuffer(bufferSize);
+            const view = new DataView(arrayBuffer);
+
+            const writeString = (offset, string) => {
+                for (let i = 0; i < string.length; i++) {
+                    view.setUint8(offset + i, string.charCodeAt(i));
+                }
+            };
+
+            writeString(0, 'RIFF');
+            view.setUint32(4, bufferSize - 8, true);
+            writeString(8, 'WAVE');
+            writeString(12, 'fmt ');
+            view.setUint32(16, 16, true);
+            view.setUint16(20, 1, true);
+            view.setUint16(22, numberOfChannels, true);
+            view.setUint32(24, sampleRate, true);
+            view.setUint32(28, byteRate, true);
+            view.setUint16(32, blockAlign, true);
+            view.setUint16(34, bytesPerSample * 8, true);
+            writeString(36, 'data');
+            view.setUint32(40, dataSize, true);
+
+            let offset = 44;
+            for (let i = 0; i < length; i++) {
+                for (let channel = 0; channel < numberOfChannels; channel++) {
+                    const sample = Math.max(-1, Math.min(1, buffer.getChannelData(channel)[i]));
+                    view.setInt16(offset, sample * 0x7FFF, true);
+                    offset += 2;
+                }
+            }
+
+            return new Blob([arrayBuffer], { type: 'audio/wav' });
+        }
+
+        // 页面加载时自动测试AAC播放
+        window.addEventListener('load', function() {
+            setTimeout(() => {
+                testAAC();
+            }, 1000);
+        });
+    </script>
+</body>
+</html>

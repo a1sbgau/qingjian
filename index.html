@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>婚礼请柬</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400;700&family=Noto+Sans+SC:wght@300;400;500&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Audio Element with aggressive autoplay attributes -->
+    <audio id="backgroundMusic" loop preload="auto" autoplay muted>
+        <source src="assets/咱们结婚吧-齐晨-3638735.mp3" type="audio/mpeg">
+        <source src="assets/我们结婚吧.aac" type="audio/aac">
+        <source src="2339454416.aac" type="audio/aac">
+        <source src="assets/我们结婚吧.mp3" type="audio/mpeg">
+        <source src="assets/wedding-music.mp3" type="audio/mpeg">
+    </audio>
+    
+    <!-- Hidden iframe for autoplay workaround -->
+    <iframe id="audioFrame" style="display:none;" src="about:blank"></iframe>
+
+    <!-- Audio Control -->
+    <div class="audio-control" id="audioControl">
+        <svg class="audio-icon" id="audioIcon" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02zM14 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77z"/>
+        </svg>
+    </div>
+    
+    <!-- Audio Start Overlay -->
+    <div class="audio-start-overlay" id="audioStartOverlay">
+        <div class="audio-start-content">
+            <div class="audio-start-icon">
+                <svg viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M8 5v14l11-7z"/>
+                </svg>
+            </div>
+            <h3>见证幸福时刻</h3>
+            <p>让美妙的音乐伴随我们的爱情故事</p>
+            <button class="audio-start-btn" id="audioStartBtn" onclick="handleStartClick()" ontouchstart="handleStartClick()">
+                <span>♫ 开启浪漫之旅</span>
+            </button>
+        </div>
+    </div>
+
+    <!-- Page 1: Cover -->
+    <div class="page active" id="page1">
+        <div class="falling-petals"></div>
+        <div class="cover-content">
+            <h1 class="couple-names">张三 & 李四</h1>
+            <div class="wedding-date">2024年12月25日</div>
+            <div class="wedding-location">北京·香格里拉大酒店</div>
+            <div class="invitation-text">诚挚邀请您见证我们的幸福时刻</div>
+            <button class="enter-btn" onclick="nextPage()">进入请柬</button>
+        </div>
+    </div>
+
+    <!-- Page 2: Photo Gallery -->
+    <div class="page" id="page2">
+        <div class="falling-petals"></div>
+        <div class="page-header">
+            <h2>我们的爱情故事</h2>
+        </div>
+        <div class="photo-gallery">
+            <div class="gallery-title">
+                <h3>美好回忆</h3>
+                <p>点击照片查看大图</p>
+            </div>
+            <div class="photo-carousel">
+                <div class="photo-container">
+                    <!-- 图片将通过JavaScript动态加载 -->
+                </div>
+                <div class="carousel-controls">
+                    <button class="carousel-btn prev" onclick="previousSlide()">‹</button>
+                    <div class="carousel-indicators">
+                        <span class="indicator active" onclick="currentSlide(1)"></span>
+                        <span class="indicator" onclick="currentSlide(2)"></span>
+                        <span class="indicator" onclick="currentSlide(3)"></span>
+                    </div>
+                    <button class="carousel-btn next" onclick="nextSlide()">›</button>
+                </div>
+            </div>
+        </div>
+        <div class="love-story-section">
+            <h3>我们的爱情故事</h3>
+            <div class="story-content">
+                <p>从初次相遇的那一刻起，我们就知道彼此是对的人。经过了甜蜜的恋爱时光，浪漫的求婚时刻，到今天即将步入婚姻的殿堂，每一个瞬间都值得珍藏。</p>
+                <p>感谢您见证我们的幸福时刻，让我们一起分享这份喜悦！</p>
+            </div>
+        </div>
+        <button class="next-btn" onclick="nextPage()">下一步</button>
+    </div>
+
+    <!-- Page 3: Guest Registration -->
+    <div class="page" id="page3">
+        <div class="falling-petals"></div>
+        <div class="page-header">
+            <h2>宾客登记</h2>
+        </div>
+        <div class="guest-form">
+            <div class="guest-count-section">
+                <h3>参加人数</h3>
+                <div class="guest-selector">
+                    <button class="count-btn" onclick="changeGuestCount(-1)">-</button>
+                    <div class="count-display">
+                        <span id="guestCount">1</span>
+                        <div class="count-text">位宾客</div>
+                    </div>
+                    <button class="count-btn" onclick="changeGuestCount(1)">+</button>
+                </div>
+                <div class="selected-text">已选择：<span id="selectedCount">1</span>位宾客</div>
+            </div>
+            
+            <div class="contact-section">
+                <h3>联系信息 (可选)</h3>
+                <div class="input-group">
+                    <input type="text" id="guestName" placeholder="您的姓名">
+                </div>
+                <div class="input-group">
+                    <input type="tel" id="guestPhone" placeholder="联系电话">
+                </div>
+            </div>
+            
+        </div>
+        <button class="next-btn" onclick="nextPage()">下一步</button>
+    </div>
+
+    <!-- Page 4: Ceremony Details -->
+    <div class="page" id="page4">
+        <div class="falling-petals"></div>
+        <div class="page-header">
+            <h2>婚礼流程</h2>
+        </div>
+        <div class="ceremony-details">
+            <div class="timeline">
+                <div class="timeline-item">
+                    <div class="time">10:00</div>
+                    <div class="event">宾客签到</div>
+                </div>
+                <div class="timeline-item">
+                    <div class="time">11:00</div>
+                    <div class="event">婚礼仪式开始</div>
+                </div>
+                <div class="timeline-item">
+                    <div class="time">11:30</div>
+                    <div class="event">交换戒指</div>
+                </div>
+                <div class="timeline-item">
+                    <div class="time">12:00</div>
+                    <div class="event">婚宴开始</div>
+                </div>
+                <div class="timeline-item">
+                    <div class="time">14:00</div>
+                    <div class="event">敬酒环节</div>
+                </div>
+            </div>
+            
+            <div class="venue-info">
+                <h3>婚礼地点</h3>
+                <div class="venue-details">
+                    <div class="venue-name" id="timelineVenueName">北京香格里拉大酒店</div>
+                    <div class="venue-address" id="timelineVenueAddress">北京市朝阳区紫竹院路29号</div>
+                </div>
+            </div>
+            
+            <div class="countdown-section">
+                <h3>距离婚礼还有</h3>
+                <div class="countdown" id="countdown">
+                    <div class="countdown-item">
+                        <span id="days">0</span>
+                        <label>天</label>
+                    </div>
+                    <div class="countdown-item">
+                        <span id="hours">0</span>
+                        <label>时</label>
+                    </div>
+                    <div class="countdown-item">
+                        <span id="minutes">0</span>
+                        <label>分</label>
+                    </div>
+                    <div class="countdown-item">
+                        <span id="seconds">0</span>
+                        <label>秒</label>
+                    </div>
+                </div>
+            </div>
+            <div class="venue-container">
+                <div class="venue-info">
+                    <div class="venue-address" id="venueAddress">
+                        <h4>婚礼地点</h4>
+                        <p id="addressText">北京·香格里拉大酒店</p>
+                        <p class="venue-detail" id="venueDetail">北京市朝阳区紫竹院路29号</p>
+                    </div>
+                    <div class="venue-navigation">
+                        <button class="venue-nav-btn" onclick="openSmartNavigation()">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <path d="M21 10C21 17 12 23 12 23S3 17 3 10C3 5.02944 7.02944 1 12 1C16.9706 1 21 5.02944 21 10Z" stroke="currentColor" stroke-width="2"/>
+                                <circle cx="12" cy="10" r="3" stroke="currentColor" stroke-width="2"/>
+                            </svg>
+                            地图导航
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <button class="next-btn" onclick="nextPage()">下一步</button>
+    </div>
+
+    <!-- Page 5: Confirmation -->
+    <div class="page" id="page5">
+        <div class="falling-petals"></div>
+        <div class="page-header">
+            <h2>确认信息</h2>
+        </div>
+        <div class="confirmation-content">
+            <div class="summary">
+                <h3>您的信息</h3>
+                <div class="summary-item">
+                    <span>参加人数：</span>
+                    <span id="finalGuestCount">1位</span>
+                </div>
+                <div class="summary-item" id="finalNameSection" style="display: none;">
+                    <span>姓名：</span>
+                    <span id="finalName"></span>
+                </div>
+                <div class="summary-item" id="finalPhoneSection" style="display: none;">
+                    <span>电话：</span>
+                    <span id="finalPhone"></span>
+                </div>
+            </div>
+            
+            <div class="message-wall">
+                <h3>祝福留言</h3>
+                <textarea id="blessMessage" placeholder="请留下您的祝福..."></textarea>
+                <button class="add-message-btn" onclick="addMessage()">添加祝福</button>
+                <div class="messages-list" id="messagesList">
+                    <div class="message-item">
+                        <div class="message-text">"祝你们百年好合，永结同心！"</div>
+                        <div class="message-author">- 匿名</div>
+                    </div>
+                </div>
+            </div>
+            
+            <button class="submit-btn" onclick="submitInvitation()">确认参加</button>
+            
+            <div class="thank-you" id="thankYou" style="display: none;">
+                <h3>感谢您的参与！</h3>
+                <p>我们已收到您的回执，期待在婚礼上与您相见。</p>
+                <p>张三 & 李四 敬上</p>
+            </div>
+        </div>
+    </div>
+
+
+    <!-- 测试樱花元素 -->
+    <div class="sakura" style="left: 10vw; animation-delay: 0s;"></div>
+    <div class="sakura variant-1" style="left: 30vw; animation-delay: 1s;"></div>
+    <div class="sakura variant-2" style="left: 50vw; animation-delay: 2s;"></div>
+    <div class="sakura variant-3" style="left: 70vw; animation-delay: 3s;"></div>
+    <div class="sakura" style="left: 90vw; animation-delay: 4s;"></div>
+
+    <script src="js/database-api.js"></script>
+    <script src="js/frontend-data.js"></script>
+    <script src="config.js"></script>
+    <script src="script.js"></script>
+    
+    <script>
+        // 立即创建樱花测试
+        setTimeout(() => {
+            console.log('手动创建樱花测试');
+            for(let i = 0; i < 5; i++) {
+                const sakura = document.createElement('div');
+                sakura.className = 'sakura';
+                sakura.style.left = (i * 20 + 10) + 'vw';
+                sakura.style.animationDelay = i * 0.5 + 's';
+                document.body.appendChild(sakura);
+                console.log('创建樱花:', i);
+            }
+        }, 1000);
+    </script>
+</body>
+</html>
